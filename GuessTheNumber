@@ -1,0 +1,41 @@
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Random r = new Random();
+        int i,a;
+        String retry;
+        int count = 0;
+        boolean bool = false;
+        int b = r.nextInt(100);
+        System.out.print(b);
+        System.out.print("How many chances you want?");
+        int c = sc.nextInt();
+        do {
+            count = 0;
+            for (i = 0; i < c; i++) {
+                count++;
+                System.out.println("Enter Number:");
+                a = sc.nextInt();
+                if (a == b) {
+                    System.out.println("You won in " + count + " attempt");
+                    System.out.println("If you want to retry? type \"yes\" or you want to exit? type \"exit\" ");
+                    retry = sc.next();
+                    bool = retry.equals("yes");
+                    break;
+                } else if (a < b) {
+                    System.out.println("your number is smaller");
+                } else {
+                    System.out.println("your number is bigger");
+                }
+                if (count == c && a != b) {
+                    System.out.println("Better Luck Next Time...");
+                    System.out.println("If you want to retry? type \"yes\" or you want to exit? type \"exit\" ");
+                    retry = sc.next();
+                    bool = retry.equals("yes");
+                }
+            }
+        } while (bool == true);
+        System.out.println("I hope you enjoying this game.Thank You!");
+    }
+}
